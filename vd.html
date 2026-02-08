@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christina, will you be my valentines?❤️</title>
+  <style>
+    body {
+      background: #ffe6eb;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+      width: 320px;
+      z-index: 1;
+    }
+
+    h1 { color: #e63946; margin-bottom: 10px; }
+    p { color: #555; }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    #yes { background: #e63946; color: white; }
+    #no { background: #ccc; }
+    #noteBtn { background: #f1a9a0; color: white; margin-top: 15px; }
+
+    #message, #noteMessage {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #e63946;
+      font-weight: bold;
+      word-wrap: break-word;
+    }
+
+    .shake { animation: shake 0.3s; }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .confetti { position: absolute; top: -20px; animation: fall 3s linear forwards; opacity: 0.9; }
+    @keyframes fall { to { transform: translateY(600px) rotate(360deg); opacity: 0; } }
+
+    .heart { width: 15px; height: 15px; background-color: red; transform: rotate(-45deg); position: absolute; }
+    .heart::before, .heart::after { content: ""; position: absolute; width: 15px; height: 15px; background-color: red; border-radius: 50%; }
+    .heart::before { top: -7.5px; left: 0; }
+    .heart::after { left: 7.5px; top: 0; }
+
+    .balloon { width: 12px; height: 18px; background-color: pink; border-radius: 50%; position: absolute; }
+    .balloon::after { content: ""; position: absolute; bottom: -10px; left: 50%; width: 2px; height: 10px; background: #555; transform: translateX(-50%); }
+  </style>
+</head>
+<body>
+  <div id="confetti-container"></div>
+
+  <div class="card">
+    <h1>Christina, will you be my Valentine? ❤️ </h1>
+    <p>I am here asking you out on February 14th 2026!</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes ❤️</button>
+      <button id="no" onmouseover="runAway()">No ⁉️</button>
+    </div>
+
+    <div style="text-align:center;">
+      <button id="noteBtn" onclick="showNote()">Note ✉️</button>
+    </div>
+
+    <div id="message"></div>
+    <div id="noteMessage" style="display:none;"> Hey Babe! Thank you for opening the note! I just want to say thank you for the past two years together! It's crazy how this is already our second Valentines day together, I cannot wait to spend every Valentines day with you! So here's for being your Valentines forever❤️</div>
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    function sayYes() {
+      const yesBtn = document.getElementById("yes");
+      yesBtn.style.backgroundColor = "#2ecc71"; // turns green
+
+      document.getElementById("message").innerText =
+        "I WILL SEE YOU THEN! HAPPY VALENTINES DAY BABE❤️";
+
+      // Confetti: hearts + balloons
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add(Math.random() < 0.6 ? "heart" : "balloon");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 2 + "s";
+        document.getElementById("confetti-container").appendChild(confetti);
+        confetti.addEventListener("animationend", () => confetti.remove());
+      }
+    }
+
+    function runAway() {
+      const noBtn = document.getElementById("no");
+      noCount++;
+
+      // move NO randomly anywhere on the page
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      noBtn.style.position = "fixed";
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+
+      noBtn.classList.add("shake");
+      setTimeout(() => noBtn.classList.remove("shake"), 300);
+
+      if (noCount === 2) noBtn.innerText = "You mean yes?";
+      if (noCount === 4) noBtn.innerText = "Mind as well press yes?";
+      if (noCount === 6) noBtn.innerText = "Yes it is!";
+
+      // auto-win after 7 tries
+      if (noCount >= 7) {
+        sayYes();
+        noBtn.style.display = "none";
+      }
+    }
+
+    function showNote() {
+      document.getElementById("noteMessage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
+
